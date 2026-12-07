@@ -1,361 +1,642 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#103f2b">
+    <meta name="theme-color" content="#0b4430">
     <meta name="description" content="Official Sankada Gram Panchayat portal for village information, citizen complaints, development updates and public announcements.">
     <title>Sankada Gram Panchayat | Citizen Portal</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 
-<!-- TOP BAR -->
-<div class="topbar">
-    <div>Government of Andhra Pradesh <span aria-hidden="true">·</span> Sankada Gram Panchayat Portal</div>
-    <div>తెలుగు | English</div>
-</div>
-
-<!-- HEADER -->
-<header>
-    <div class="logo">
-        <div class="logo-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 17h32L24 7 8 17ZM11 20v17m9-17v17m8-17v17m9-17v17M7 40h34M5 17h38"/></svg></div>
-        <div>
+<div class="portal-shell">
+    <!-- HEADER -->
+    <header class="portal-header">
+        <div class="portal-brand">
+            <div class="logo-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                    <path d="M8 17h32L24 7 8 17ZM11 20v17m9-17v17m8-17v17m9-17v17M7 40h34M5 17h38"/>
+                </svg>
+            </div>
             <h2>SANKADA</h2>
             <p>SMART GRAM PORTAL</p>
         </div>
-    </div>
 
-    <button class="menu-btn" id="menuButton" type="button" aria-label="Open navigation menu" aria-controls="navbar" aria-expanded="false" onclick="toggleMenu()">☰</button>
+        <button class="menu-btn" id="menuButton" type="button" aria-label="Open navigation menu" aria-controls="navbar" aria-expanded="false" onclick="toggleMenu()">☰</button>
 
-    <nav id="navbar" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About Sankada Panchayat</a>
-        <a href="#complaints">Report a Problem</a>
-        <a href="#track-complaint">Track Complaint</a>
-        <a href="#development">Development Works</a>
-        <a href="#notices">Public Announcements</a>
-        <a href="#contact">Contact Information</a>
-        <a href="login.html?next=index.html%23admin">Admin Login</a>
-    </nav>
-</header>
+        <nav id="navbar" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <span class="nav-sep" aria-hidden="true">|</span>
+            <a href="#about" data-target-card="villages">About</a>
+            <span class="nav-sep" aria-hidden="true">|</span>
+            <a href="#development" data-target-card="villages">Services</a>
+            <span class="nav-sep" aria-hidden="true">|</span>
+            <a href="#complaints" data-target-card="complaints">Complaints</a>
+            <span class="nav-sep" aria-hidden="true">|</span>
+            <a href="#contact" data-target-card="contact">Contact</a>
+            <span class="nav-sep" aria-hidden="true">|</span>
+            <a href="login.html?next=index.html%23admin">Admin</a>
+        </nav>
+    </header>
 
-<!-- HERO -->
-<main id="main-content">
-<section class="hero" id="home">
-    <div class="hero-content">
-        <span class="tag"><i aria-hidden="true"></i> OUR HOME · OUR COMMUNITY · OUR FUTURE</span>
-        <h1>Welcome to<br><span>Sankada</span><b>.</b></h1>
-        <p>Rooted in community, moving forward together. Connect with your Gram Panchayat, discover local development and make your voice part of Sankada’s future.</p>
-        <div class="hero-buttons">
-            <a href="#complaints" class="primary-btn">Submit a Complaint <span aria-hidden="true">↗</span></a>
-            <a href="#track-complaint" class="secondary-btn"><span class="track-icon" aria-hidden="true">⌕</span> Track a Complaint</a>
-        </div>
-        <div class="hero-note"><span aria-hidden="true">✳</span> One Panchayat. Twelve villages. One connected community.</div>
-    </div>
-    <div class="hero-visual" aria-label="Aerial view of a village in Rudraprayag, India">
-        <img src="https://images.unsplash.com/photo-1717820459045-20894e302029?auto=format&fit=crop&w=1800&q=88" alt="Aerial view of a village nestled in the green hills of India">
-        <div class="visual-shade"></div>
-        <div class="photo-caption"><span>OUR LAND, OUR HOME</span><b>Sankada Gram Panchayat</b></div>
-        <article class="hero-stat stat-villages"><span class="stat-symbol" aria-hidden="true">⌂</span><div><strong>12</strong><span>Villages</span></div><i>Connected as one</i></article>
-        <article class="hero-stat stat-works"><span class="stat-symbol" aria-hidden="true">✳</span><div><strong>03</strong><span>Development works</span></div><i>Building a better tomorrow</i></article>
-        <article class="hero-stat stat-complaints"><span class="stat-symbol" aria-hidden="true">↗</span><div><strong id="publicComplaintCount">0</strong><span>Citizen complaints</span></div><i>Your voice matters</i></article>
-        <article class="hero-stat stat-categories"><span class="stat-symbol" aria-hidden="true">◈</span><div><strong>07</strong><span>Problem categories</span></div><i>Help, all in one place</i></article>
-    </div>
-</section>
-<!-- ABOUT -->
-<section class="section" id="about">
-    <div class="section-heading">
-        <span>WHO WE ARE</span>
-        <h2>About Sankada Panchayat</h2>
-    </div>
+    <!-- MAIN PORTAL BODY -->
+    <main id="main-content" class="portal-main">
+        <!-- HERO BANNER & OVERVIEW -->
+        <section class="portal-welcome hero-banner-full" id="home">
+            <div class="hero-banner-stage">
+                <div class="hero-valley-photo" aria-hidden="true"></div>
+                <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline preload="metadata" poster="assets/sankada-valley.jpg" aria-hidden="true" hidden>
+                    <source src="assets/hero-valley.mp4" type="video/mp4">
+                </video>
+                <canvas id="valleyAtmosphereCanvas" class="hero-atmosphere-canvas" aria-hidden="true"></canvas>
+                <div class="hero-valley-mist mist-layer-1" aria-hidden="true"></div>
+                <div class="hero-valley-mist mist-layer-2" aria-hidden="true"></div>
+                <div class="hero-valley-sunrise" aria-hidden="true"></div>
+                <div class="hero-valley-scrim" aria-hidden="true"></div>
 
-    <div class="about-content">
-        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
-             alt="Village landscape">
+                <div class="hero-banner-content">
+                    <span class="portal-badge hero-pill">Digital Gram Panchayat</span>
+                    <h1>Welcome to Sankada</h1>
+                    <p>Our Village. Our Community. Our Future.</p>
+                </div>
+            </div>
 
-        <div>
-            <h2>Rooted in Tradition.<br>Moving Towards Progress.</h2>
-            <p>
-                Our Gram Panchayat works to provide essential
-                services, improve infrastructure and support
-                sustainable village development.
-            </p>
-            <p>
-                This portal connects citizens with local
-                administration and provides transparent
-                information about village activities.
-            </p>
-            <a href="#complaints" class="primary-btn">Report a village problem →</a>
-        </div>
-    </div>
-</section>
+            <div class="portal-stats">
+                <button type="button" class="portal-stat-card" data-open-card="villages">
+                    <strong>12</strong>
+                    <span>Villages</span>
+                </button>
+                <button type="button" class="portal-stat-card" data-open-card="villages" data-scroll-to="development">
+                    <strong>03</strong>
+                    <span>Projects</span>
+                </button>
+                <button type="button" class="portal-stat-card" data-open-card="complaints">
+                    <strong>07</strong>
+                    <span>Services</span>
+                </button>
+            </div>
+        </section>
 
-<!-- VILLAGE LOCATIONS -->
+        <!-- STACKED SECTION CARDS -->
+        <div class="portal-cards">
+            <!-- EXPLORE OUR VILLAGES -->
+            <section class="portal-card" id="about" data-card="villages">
+                <button type="button" class="portal-card-trigger" aria-expanded="false" aria-controls="panel-villages">
+                    <span class="portal-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/>
+                            <path d="M9 4v13.5M15 6.5V20"/>
+                        </svg>
+                    </span>
+                    <span class="portal-card-title">Explore Our Villages</span>
+                    <span class="portal-card-action">
+                        <span class="action-label">View</span>
+                        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                </button>
 
-
-<!-- COMPLAINTS -->
-<section class="section light-bg" id="complaints">
-    <div class="section-heading">
-        <span>YOUR VOICE MATTERS</span>
-        <h2>Report a village problem</h2>
-        <p>Share what needs attention. Your report will receive a reference number so you can follow its status.</p>
-    </div>
-    <div class="complaint-container">
-        <form id="complaintForm">
-            <p class="form-intro"><b>One simple report.</b> Choose your village and issue, then tell us how to reach you.</p>
-            <div class="complaint-form-grid">
-                <div class="form-field full-field">
-                    <label for="villageSearch">1. Search and select your village <span aria-hidden="true">*</span></label>
-                    <div class="village-search-layout">
-                        <div class="village-search-control">
-                            <input id="villageSearch" type="search" list="villageOptions" required autocomplete="off" placeholder="Start typing a village name..." aria-describedby="villageSearchHint">
-                            <datalist id="villageOptions"></datalist>
-                            <select id="village" class="visually-hidden" aria-hidden="true" tabindex="-1"><option value="">Choose a village</option></select>
-                            <small class="field-hint" id="villageSearchHint">Type a village name to see matching options.</small>
+                <div class="portal-card-body" id="panel-villages" hidden>
+                    <div class="panel-block">
+                        <div class="panel-block-head">
+                            <h3>12 Connected Villages</h3>
+                            <p>Sankada Gram Panchayat serves twelve villages. Select a village to file a complaint.</p>
                         </div>
-                        <aside class="village-preview-card" aria-live="polite">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nature_Village%2C_Ratnagiri%2C_Maharashtra_%28kokan%29_7.jpg/960px-Nature_Village%2C_Ratnagiri%2C_Maharashtra_%28kokan%29_7.jpg" alt="Illustrative rural landscape from India">
-                            <div class="village-preview-shade"></div>
-                            <div class="village-preview-copy"><span>OUR PANCHAYAT</span><h3 id="villagePreviewTitle">12 villages, one community</h3><p id="villagePreviewDescription">Choose your village to begin.</p></div>
-                            <span class="preview-count">12 VILLAGES</span>
-                        </aside>
+                        <div id="villageDirectoryGrid" class="village-directory-grid"></div>
                     </div>
-                </div>
-                <fieldset class="form-field full-field issue-picker">
-                    <legend>2. Select the problem category <span aria-hidden="true">*</span></legend>
-                    <select id="category" class="visually-hidden" aria-hidden="true" tabindex="-1">
-                        <option value="">Choose a problem</option><option>Drinking Water</option><option>Road Problems</option><option>Drainage</option><option>Street Lights</option><option>Sanitation</option><option>Health Problems</option><option>Other</option>
-                    </select>
-                    <div class="village-problem-cards" role="group" aria-label="Problem categories">
-                        <button type="button" class="village-problem-card" data-category="Drinking Water" aria-pressed="false"><span aria-hidden="true"></span><b>Water supply</b><small>Leaks, shortages and water quality</small></button>
-                        <button type="button" class="village-problem-card" data-category="Road Problems" aria-pressed="false"><span aria-hidden="true"></span><b>Roads and access</b><small>Damaged roads and blocked routes</small></button>
-                        <button type="button" class="village-problem-card" data-category="Drainage" aria-pressed="false"><span aria-hidden="true"></span><b>Drainage</b><small>Blocked drains and water logging</small></button>
-                        <button type="button" class="village-problem-card" data-category="Street Lights" aria-pressed="false"><span aria-hidden="true"></span><b>Electricity and street lights</b><small>Power and lighting issues</small></button>
-                        <button type="button" class="village-problem-card" data-category="Sanitation" aria-pressed="false"><span aria-hidden="true"></span><b>Waste and sanitation</b><small>Garbage, cleaning and sanitation</small></button>
-                        <button type="button" class="village-problem-card" data-category="Health Problems" aria-pressed="false"><span aria-hidden="true"></span><b>Health and safety</b><small>Community health and safety concerns</small></button>
-                        <button type="button" class="village-problem-card" data-category="Other" aria-pressed="false"><span aria-hidden="true"></span><b>Something else</b><small>Report any other local concern</small></button>
-                    </div>
-                    <small class="field-hint" id="categoryHint" aria-live="polite">Choose one category to continue.</small>
-                </fieldset>
-                <div class="form-field full-field">
-                    <label for="description">3. Describe the problem <span aria-hidden="true">*</span></label>
-                    <textarea id="description" rows="4" required maxlength="1500" placeholder="What happened, and where? Add details that will help the Panchayat locate and resolve it."></textarea>
-                </div>
-                <div class="form-field">
-                    <label for="name">Your name <span aria-hidden="true">*</span></label>
-                    <input type="text" id="name" required autocomplete="name" placeholder="Full name">
-                </div>
-                <div class="form-field">
-                    <label for="mobile">Mobile number <span aria-hidden="true">*</span></label>
-                    <input type="tel" id="mobile" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required autocomplete="tel" placeholder="10-digit number">
-                </div>
-            </div>
-            <button type="submit" class="primary-btn complaint-submit">Submit complaint <span aria-hidden="true">→</span></button>
-            <p id="message" role="status" aria-live="polite"></p>
-            <p class="privacy-hint">Your contact details help the Panchayat follow up on your report.</p>
-        </form>
-    </div>
-</section>
 
-<!-- TRACK COMPLAINT -->
-<section class="section track-section" id="track-complaint">
-    <div class="section-heading">
-        <span>COMPLAINT STATUS</span>
-        <h2>Track Complaint</h2>
-        <p>Enter the reference ID shown when you submitted your complaint.</p>
-    </div>
-    <form class="track-complaint-form" id="trackComplaintForm">
-        <label class="visually-hidden" for="complaintReference">Complaint reference ID</label>
-        <input id="complaintReference" type="text" required placeholder="Example: GP-12345678" autocomplete="off">
-        <button class="primary-btn" type="submit">Check status</button>
-    </form>
-    <div id="complaintTrackingResult" class="tracking-result" role="status" aria-live="polite"></div>
-</section>
-
-<!-- DEVELOPMENT -->
-<section class="section" id="development">
-    <div class="section-heading">
-        <span>VILLAGE PROGRESS</span>
-        <h2>Development Works</h2>
-    </div>
-
-    <div class="project-grid">
-        <div class="project-card">
-            <h3>CC Road Development</h3>
-            <p>Internal village road construction</p>
-            <div class="progress"><div style="width:65%"></div></div>
-            <b>65% Completed</b>
-        </div>
-
-        <div class="project-card">
-            <h3>Drinking Water Project</h3>
-            <p>Water pipeline development</p>
-            <div class="progress"><div style="width:100%"></div></div>
-            <b>100% Completed</b>
-        </div>
-
-        <div class="project-card">
-            <h3>Street Light Installation</h3>
-            <p>Village street lighting project</p>
-            <div class="progress"><div style="width:10%"></div></div>
-            <b>10% Completed</b>
-        </div>
-    </div>
-</section>
-
-<!-- NOTICES -->
-<section class="section light-bg" id="notices">
-    <div class="section-heading">
-        <span>STAY INFORMED</span>
-        <h2>Latest Announcements</h2>
-    </div>
-    <div class="notice-card">
-        <h3>📢 Gram Sabha Meeting</h3>
-        <p>Meeting details will be published after official confirmation.</p>
-    </div>
-    <div class="notice-card">
-        <h3>💧 Water Supply Information</h3>
-        <p>Check this section for verified water supply updates.</p>
-    </div>
-</section>
-
-<!-- ADMIN PORTAL DASHBOARD -->
-<section class="section" id="admin">
-    <div class="admin-dashboard">
-        <div class="admin-session-toolbar"><span>Administrator session</span><button id="adminLogout" type="button">Sign out</button></div>
-        <div class="dashboard-heading">
-            <div>
-                <span class="dashboard-kicker">GRAM PANCHAYAT ADMINISTRATION</span>
-                <h2>Citizen dashboard</h2>
-                <p>Village progress &amp; transparency at a glance.</p>
-            </div>
-            <span class="dashboard-demo-badge">LOCAL DEMO DATA</span>
-        </div>
-
-        <div class="dashboard-metrics">
-            <article class="dashboard-metric">
-                <span class="metric-mark projects-mark" aria-hidden="true">▤</span>
-                <span class="metric-label">Total projects</span>
-                <strong id="projectCount">0</strong>
-                <small>Development works listed</small>
-            </article>
-            <article class="dashboard-metric">
-                <span class="metric-mark completed-mark" aria-hidden="true">✓</span>
-                <span class="metric-label">Completed</span>
-                <strong id="projectCompleted">0</strong>
-                <small>Projects at 100%</small>
-            </article>
-            <article class="dashboard-metric">
-                <span class="metric-mark progress-mark" aria-hidden="true">↗</span>
-                <span class="metric-label">Average progress</span>
-                <strong id="averageProgress">0%</strong>
-                <small>Across listed projects</small>
-            </article>
-            <article class="dashboard-metric">
-                <span class="metric-mark complaints-mark" aria-hidden="true">✉</span>
-                <span class="metric-label">Citizen complaints</span>
-                <strong id="complaintCount">0</strong>
-                <small><span id="pendingCount">0</span> pending · <span id="resolvedCount">0</span> resolved</small>
-            </article>
-        </div>
-
-        <div class="dashboard-panels">
-            <article class="dashboard-panel category-panel">
-                <div class="panel-heading">
-                    <div><h3>Complaint categories</h3><p>Reports grouped by issue type</p></div>
-                    <span class="panel-icon">▥</span>
-                </div>
-                <div id="complaintCategoryChart" class="category-chart"></div>
-                <div class="status-mix-block">
-                    <h4>Complaint status mix</h4>
-                    <div class="status-mix-content">
-                        <div class="status-donut" id="complaintStatusDonut" role="img" aria-label="No complaints recorded">
-                            <span><b id="statusDonutTotal">0</b><small>reports</small></span>
+                    <div class="panel-block about-summary">
+                        <div class="panel-block-head">
+                            <span>WHO WE ARE</span>
+                            <h3>Rooted in Tradition. Moving Towards Progress.</h3>
                         </div>
-                        <ul class="status-legend" aria-label="Complaint status totals">
-                            <li><i class="legend-pending"></i><span>Pending</span><b id="legendPending">0</b></li>
-                            <li><i class="legend-resolved"></i><span>Resolved</span><b id="legendResolved">0</b></li>
-                        </ul>
+                        <p>Our Gram Panchayat works to provide essential services, improve infrastructure and support sustainable village development. This portal connects citizens with local administration and provides transparent information about village activities.</p>
+                    </div>
+
+                    <div class="panel-block" id="development">
+                        <div class="panel-block-head">
+                            <span>VILLAGE PROGRESS</span>
+                            <h3>Development Works</h3>
+                        </div>
+                        <div class="project-grid">
+                            <div class="project-card">
+                                <h3>CC Road Development</h3>
+                                <p>Internal village road construction</p>
+                                <div class="progress"><div style="width:65%"></div></div>
+                                <b>65% Completed</b>
+                            </div>
+                            <div class="project-card">
+                                <h3>Drinking Water Project</h3>
+                                <p>Water pipeline development</p>
+                                <div class="progress"><div style="width:100%"></div></div>
+                                <b>100% Completed</b>
+                            </div>
+                            <div class="project-card">
+                                <h3>Street Light Installation</h3>
+                                <p>Village street lighting project</p>
+                                <div class="progress"><div style="width:10%"></div></div>
+                                <b>10% Completed</b>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </article>
-            <article class="dashboard-panel works-panel">
-                <div class="panel-heading">
-                    <div><h3>Development progress</h3><p>Current village projects</p></div>
-                    <a href="#development">View works</a>
+            </section>
+
+            <!-- CITIZEN COMPLAINT PORTAL -->
+            <section class="portal-card" id="complaints" data-card="complaints">
+                <button type="button" class="portal-card-trigger" aria-expanded="false" aria-controls="panel-complaints">
+                    <span class="portal-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+                        </svg>
+                    </span>
+                    <span class="portal-card-title">Citizen Complaint Portal</span>
+                    <span class="portal-card-action">
+                        <span class="complaint-pill"><strong id="publicComplaintCount">0</strong> filed</span>
+                        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                </button>
+
+                <div class="portal-card-body ccp-portal-body" id="panel-complaints" hidden>
+                    <div class="ccp-hero-banner">
+                        <div>
+                            <span class="ccp-kicker">SANKADA GRAMA SACHIVALAYAM · CITIZEN SERVICES</span>
+                            <h2>Citizen Complaint Portal</h2>
+                            <p>Submit and track your village problems in three simple steps.</p>
+                        </div>
+                        <div class="ccp-tabs" role="tablist" aria-label="Complaint portal views">
+                            <button type="button" class="ccp-tab is-active" role="tab" aria-selected="true" data-ccp-tab="submit">Submit Complaint</button>
+                            <button type="button" class="ccp-tab" role="tab" aria-selected="false" data-ccp-tab="track">Track Complaint</button>
+                            <button type="button" class="ccp-tab" role="tab" aria-selected="false" data-ccp-tab="history">My Complaint History <span class="ccp-tab-count" id="historyCountBadge">0</span></button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 1: 3-STEP SUBMISSION WIZARD -->
+                    <div class="ccp-panel" id="ccpTabSubmit" data-ccp-panel="submit">
+                        <ol class="ccp-stepper" aria-label="Complaint submission progress">
+                            <li class="ccp-step is-active" data-step-indicator="1">
+                                <span class="ccp-step-num" aria-hidden="true">01</span>
+                                <span class="ccp-step-meta">
+                                    <small>STEP 01</small>
+                                    <strong>Problem Details</strong>
+                                </span>
+                            </li>
+                            <li class="ccp-step" data-step-indicator="2">
+                                <span class="ccp-step-num" aria-hidden="true">02</span>
+                                <span class="ccp-step-meta">
+                                    <small>STEP 02</small>
+                                    <strong>Citizen Details</strong>
+                                </span>
+                            </li>
+                            <li class="ccp-step" data-step-indicator="3">
+                                <span class="ccp-step-num" aria-hidden="true">03</span>
+                                <span class="ccp-step-meta">
+                                    <small>STEP 03</small>
+                                    <strong>Review &amp; Submit</strong>
+                                </span>
+                            </li>
+                        </ol>
+
+                        <form id="complaintForm" class="ccp-wizard-card" novalidate>
+                            <!-- STEP 01: PROBLEM DETAILS -->
+                            <div class="ccp-step-pane" id="complaintStep1" data-step-pane="1">
+                                <div class="ccp-pane-head">
+                                    <h3>01. Problem Details</h3>
+                                    <p>Select your village, issue category, priority, exact location, and supporting photos.</p>
+                                </div>
+
+                                <div class="ccp-grid">
+                                    <div class="form-field full-field">
+                                        <label for="village">1. Select your village <span aria-hidden="true">*</span></label>
+                                        <div class="village-search-layout">
+                                            <div class="village-search-control">
+                                                <select id="village" required aria-describedby="villageInfoHint">
+                                                    <option value="">Choose one of the 12 Sankada villages...</option>
+                                                </select>
+                                                <small class="field-hint" id="villageInfoHint">All 12 villages under Sankada Gram Panchayat are listed here.</small>
+                                            </div>
+                                            <aside class="village-preview-card" aria-live="polite">
+                                                <img id="villagePreviewImg" src="assets/sankada-header.jpg" alt="Sankada Gram Panchayat village preview">
+                                                <div class="village-preview-shade"></div>
+                                                <div class="village-preview-copy">
+                                                    <span id="villagePreviewTag">OUR PANCHAYAT</span>
+                                                    <h4 id="villagePreviewTitle">12 villages, one community</h4>
+                                                    <p id="villagePreviewDescription">Select a village from the dropdown to preview details.</p>
+                                                </div>
+                                                <span class="preview-count" id="villagePreviewBadge">12 VILLAGES</span>
+                                            </aside>
+                                        </div>
+                                    </div>
+
+                                    <fieldset class="form-field full-field issue-picker">
+                                        <legend>2. Select problem category <span aria-hidden="true">*</span></legend>
+                                        <div class="problem-search-bar">
+                                            <label class="visually-hidden" for="problemSearchInput">Search any village problem</label>
+                                            <span class="problem-search-icon" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                                            </span>
+                                            <input type="search" id="problemSearchInput" autocomplete="off" placeholder="Search problem categories or issues (e.g., water, road, school, animal, park)...">
+                                            <span class="problem-search-status" id="problemSearchStatus" hidden></span>
+                                            <button type="button" id="clearProblemSearch" class="problem-search-clear" hidden>Clear</button>
+                                        </div>
+                                        <select id="category" class="visually-hidden" aria-hidden="true" tabindex="-1">
+                                            <option value="">Choose a problem</option>
+                                            <option>Drinking Water</option>
+                                            <option>Road Problems</option>
+                                            <option>Drainage</option>
+                                            <option>Street Lights</option>
+                                            <option>Sanitation</option>
+                                            <option>Health Problems</option>
+                                            <option>Other</option>
+                                            <option>Public Facilities</option>
+                                            <option>Stray Animals</option>
+                                            <option>Agriculture and Irrigation</option>
+                                            <option>Public Transport</option>
+                                            <option>Education and Schools</option>
+                                        </select>
+                                        <input type="hidden" id="problemOption" value="">
+                                        <div id="problemCategoryDirectory" class="category-card-grid" role="group" aria-label="Problem categories"></div>
+                                        <div id="selectedSubOptionsBox" class="sub-options-bar" hidden aria-live="polite"></div>
+                                        <div id="problemSearchEmpty" class="problem-search-empty" hidden>
+                                            <span>No matching problem category found for your search.</span>
+                                            <button type="button" class="secondary-outline-btn" id="selectOtherFromSearch">Select Other Concern</button>
+                                            <button type="button" class="edit-step-btn" id="resetSearchFromEmpty">Show All Categories</button>
+                                        </div>
+                                        <small class="field-hint" id="categoryHint" aria-live="polite">Choose one category card to continue.</small>
+                                    </fieldset>
+
+                                    <fieldset class="form-field full-field priority-picker">
+                                        <legend>3. Complaint priority <span aria-hidden="true">*</span></legend>
+                                        <div class="priority-pills" role="radiogroup" aria-label="Complaint priority">
+                                            <label class="priority-pill priority-low"><input type="radio" name="priority" value="Low"><span><i></i>Low</span><small>Routine issue</small></label>
+                                            <label class="priority-pill priority-medium"><input type="radio" name="priority" value="Medium" checked><span><i></i>Medium</span><small>Needs attention</small></label>
+                                            <label class="priority-pill priority-high"><input type="radio" name="priority" value="High"><span><i></i>High</span><small>Affects many residents</small></label>
+                                            <label class="priority-pill priority-emergency"><input type="radio" name="priority" value="Emergency"><span><i></i>Emergency</span><small>Urgent safety hazard</small></label>
+                                        </div>
+                                    </fieldset>
+
+                                    <div class="form-field full-field">
+                                        <div class="label-row">
+                                            <label for="description">4. Detailed problem description <span aria-hidden="true">*</span></label>
+                                            <span class="char-counter" id="descriptionCounter"><strong id="descriptionCharCount">0</strong> / 1500 characters</span>
+                                        </div>
+                                        <textarea id="description" rows="4" required maxlength="1500" placeholder="Explain what happened, how long it has been an issue, and any helpful details for Panchayat staff."></textarea>
+                                    </div>
+
+                                    <div class="form-field full-field">
+                                        <label>5. Problem location <span aria-hidden="true">*</span></label>
+                                        <div class="location-fields-grid">
+                                            <div>
+                                                <label class="sub-label" for="locationStreet">Street <span aria-hidden="true">*</span></label>
+                                                <input type="text" id="locationStreet" required placeholder="e.g., Main Road / Temple Street">
+                                            </div>
+                                            <div>
+                                                <label class="sub-label" for="locationArea">Area / Ward <span aria-hidden="true">*</span></label>
+                                                <input type="text" id="locationArea" required placeholder="e.g., East Colony / Ward 4">
+                                            </div>
+                                            <div>
+                                                <label class="sub-label" for="locationLandmark">Landmark <small>(optional)</small></label>
+                                                <input type="text" id="locationLandmark" placeholder="e.g., Near Primary School">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-field full-field">
+                                        <label for="complaintImages">6. Upload supporting photos <small>(optional, multiple allowed)</small></label>
+                                        <label class="upload-dropzone" id="uploadDropzone" for="complaintImages">
+                                            <input type="file" id="complaintImages" accept="image/*" multiple class="visually-hidden">
+                                            <span class="upload-icon" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                            </span>
+                                            <strong>Click to upload or drag &amp; drop photos</strong>
+                                            <small>PNG, JPG or WEBP · Up to 4 photos (automatically optimized for demo storage)</small>
+                                        </label>
+                                        <div id="uploadedImageList" class="uploaded-image-grid" aria-live="polite"></div>
+                                    </div>
+                                </div>
+
+                                <p class="ccp-error-banner" id="step1Error" role="alert" aria-live="polite" hidden></p>
+
+                                <div class="ccp-wizard-actions end">
+                                    <button type="button" class="primary-btn" id="nextToStep2">Next Step <span aria-hidden="true">→</span></button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 02: CITIZEN DETAILS -->
+                            <div class="ccp-step-pane" id="complaintStep2" data-step-pane="2" hidden>
+                                <div class="ccp-pane-head">
+                                    <h3>02. Citizen Details</h3>
+                                    <p>Provide your contact details so the Gram Panchayat can reach out with updates.</p>
+                                </div>
+
+                                <div class="ccp-grid">
+                                    <div class="form-field">
+                                        <label for="name">Full Name <span aria-hidden="true">*</span></label>
+                                        <input type="text" id="name" required autocomplete="name" placeholder="Enter your full name">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="mobile">Mobile Number <span aria-hidden="true">*</span></label>
+                                        <input type="tel" id="mobile" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required autocomplete="tel" placeholder="10-digit mobile number">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="email">Email Address <small>(optional)</small></label>
+                                        <input type="email" id="email" autocomplete="email" placeholder="name@example.com">
+                                    </div>
+                                    <fieldset class="form-field language-picker">
+                                        <legend>Preferred Language <span aria-hidden="true">*</span></legend>
+                                        <div class="language-pills" role="radiogroup" aria-label="Preferred Language">
+                                            <label class="lang-pill"><input type="radio" name="preferredLanguage" value="Telugu"><span>తెలుగు (Telugu)</span></label>
+                                            <label class="lang-pill"><input type="radio" name="preferredLanguage" value="English" checked><span>English</span></label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <p class="ccp-error-banner" id="step2Error" role="alert" aria-live="polite" hidden></p>
+
+                                <div class="ccp-wizard-actions">
+                                    <button type="button" class="secondary-outline-btn" id="backToStep1"><span aria-hidden="true">←</span> Previous</button>
+                                    <button type="button" class="primary-btn" id="nextToStep3">Continue <span aria-hidden="true">→</span></button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 03: REVIEW & SUBMIT -->
+                            <div class="ccp-step-pane" id="complaintStep3" data-step-pane="3" hidden>
+                                <div class="ccp-pane-head">
+                                    <h3>03. Review &amp; Submit</h3>
+                                    <p>Verify all details below before submitting your complaint to Sankada Gram Panchayat.</p>
+                                </div>
+
+                                <div id="reviewSummaryGrid" class="ccp-review-grid"></div>
+
+                                <div class="ccp-wizard-actions">
+                                    <button type="button" class="secondary-outline-btn" id="backToStep2"><span aria-hidden="true">←</span> Previous</button>
+                                    <button type="submit" class="primary-btn ccp-submit-btn" id="submitComplaintBtn">Submit Complaint <span aria-hidden="true">✓</span></button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- SUCCESS SCREEN -->
+                        <div class="ccp-success-screen" id="complaintSuccessScreen" hidden aria-live="polite">
+                            <div class="success-badge-ring" aria-hidden="true">
+                                <svg viewBox="0 0 52 52">
+                                    <circle class="success-circle" cx="26" cy="26" r="24"/>
+                                    <path class="success-check" d="M15 27l7 7 15-15"/>
+                                </svg>
+                            </div>
+                            <span class="ccp-kicker">COMPLAINT REGISTERED</span>
+                            <h3>Complaint Submitted Successfully!</h3>
+                            <p>Your report has been recorded in the Sankada Smart Gram Portal. Save your reference ID to track progress.</p>
+
+                            <div class="success-ref-box">
+                                <span>Complaint Reference ID</span>
+                                <strong id="successRefId">GP-00000000</strong>
+                            </div>
+
+                            <div id="successDetailsSummary" class="success-summary-card"></div>
+
+                            <div class="success-actions">
+                                <button type="button" class="secondary-outline-btn" id="copyComplaintIdBtn">Copy Complaint ID</button>
+                                <button type="button" class="primary-btn" id="trackCreatedBtn">Track Complaint</button>
+                                <button type="button" class="gold-btn" id="submitAnotherBtn">Submit Another Complaint</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: TRACK COMPLAINT -->
+                    <div class="ccp-panel" id="track-complaint" data-ccp-panel="track" hidden>
+                        <div class="ccp-pane-head">
+                            <h3>Track Complaint Status</h3>
+                            <p>Enter your complaint reference ID to view live progress, timeline updates, and submit resolution feedback.</p>
+                        </div>
+
+                        <form class="track-complaint-form" id="trackComplaintForm">
+                            <label class="visually-hidden" for="complaintReference">Complaint reference ID</label>
+                            <input id="complaintReference" type="text" required placeholder="Enter Reference ID (e.g., GP-12345678)" autocomplete="off">
+                            <button class="primary-btn" type="submit">Check Status</button>
+                        </form>
+
+                        <div id="recentTrackChips" class="recent-track-chips" aria-label="Recent complaint IDs"></div>
+                        <div id="complaintTrackingResult" class="ccp-tracking-card" role="status" aria-live="polite"></div>
+                    </div>
+
+                    <!-- TAB 3: MY COMPLAINT HISTORY -->
+                    <div class="ccp-panel" id="ccpTabHistory" data-ccp-panel="history" hidden>
+                        <div class="ccp-pane-head">
+                            <h3>My Complaint History</h3>
+                            <p>Search, filter, inspect timelines, and rate resolved complaints stored in this browser.</p>
+                        </div>
+
+                        <div class="history-toolbar">
+                            <div class="history-search-box">
+                                <label class="visually-hidden" for="historySearch">Search complaint history</label>
+                                <input type="search" id="historySearch" placeholder="Search by ID, village, category, street, or keyword...">
+                            </div>
+                            <select id="historyStatusFilter" aria-label="Filter by status">
+                                <option value="all">All Statuses</option>
+                                <option value="Submitted">Submitted</option>
+                                <option value="Under Review">Under Review</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                            <select id="historyCategoryFilter" aria-label="Filter by category">
+                                <option value="all">All Categories</option>
+                                <option value="Drinking Water">Water Supply</option>
+                                <option value="Road Problems">Roads and Access</option>
+                                <option value="Drainage">Drainage</option>
+                                <option value="Street Lights">Electricity and Street Lights</option>
+                                <option value="Sanitation">Waste and Sanitation</option>
+                                <option value="Health Problems">Health and Safety</option>
+                                <option value="Other">Something Else</option>
+                                <option value="Public Facilities">Public Facilities</option>
+                                <option value="Stray Animals">Stray Animals</option>
+                                <option value="Agriculture and Irrigation">Agriculture and Irrigation</option>
+                                <option value="Public Transport">Public Transport</option>
+                                <option value="Education and Schools">Education and Schools</option>
+                            </select>
+                            <select id="historyPriorityFilter" aria-label="Filter by priority">
+                                <option value="all">All Priorities</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="Emergency">Emergency</option>
+                            </select>
+                        </div>
+
+                        <div id="complaintHistoryList" class="history-list"></div>
+                    </div>
                 </div>
-                <div class="work-progress-item">
-                    <div><b>CC Road Development</b><span>65%</span></div>
-                    <div class="dashboard-progress"><i style="width:65%"></i></div>
+            </section>
+
+            <!-- LATEST ANNOUNCEMENTS -->
+            <section class="portal-card" id="notices" data-card="notices">
+                <button type="button" class="portal-card-trigger" aria-expanded="false" aria-controls="panel-notices">
+                    <span class="portal-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="m3 11 18-5v12L3 14v-3Z"/>
+                            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+                        </svg>
+                    </span>
+                    <span class="portal-card-title">Latest Announcements</span>
+                    <span class="portal-card-action">
+                        <span class="action-label">View</span>
+                        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                </button>
+
+                <div class="portal-card-body" id="panel-notices" hidden>
+                    <div class="panel-block">
+                        <div class="notice-card">
+                            <h3>📢 Gram Sabha Meeting</h3>
+                            <p>Meeting details will be published after official confirmation.</p>
+                        </div>
+                        <div class="notice-card">
+                            <h3>💧 Water Supply Information</h3>
+                            <p>Check this section for verified water supply updates.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="work-progress-item">
-                    <div><b>Drinking Water Project</b><span>100%</span></div>
-                    <div class="dashboard-progress"><i style="width:100%"></i></div>
+            </section>
+
+            <!-- CONTACT INFORMATION (opens on demand from Contact nav link) -->
+            <section class="portal-card portal-card-contact" id="contact" data-card="contact" hidden>
+                <button type="button" class="portal-card-trigger" aria-expanded="true" aria-controls="panel-contact">
+                    <span class="portal-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+                        </svg>
+                    </span>
+                    <span class="portal-card-title">Contact Information</span>
+                    <span class="portal-card-action">
+                        <span class="action-label">Hide</span>
+                        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="portal-card-body" id="panel-contact">
+                    <div class="panel-block contact-details-grid">
+                        <div>
+                            <h4>Gram Panchayat Office</h4>
+                            <p>Sankada, Andhra Pradesh</p>
+                            <p>Visit the Panchayat office for official assistance.</p>
+                        </div>
+                        <div>
+                            <h4>Quick Portal Actions</h4>
+                            <p><a href="#complaints" data-open-card="complaints">Submit or Track a Complaint</a></p>
+                            <p><a href="login.html?next=index.html%23admin">Administrator Portal Login</a></p>
+                        </div>
+                    </div>
                 </div>
-                <div class="work-progress-item">
-                    <div><b>Street Light Installation</b><span>10%</span></div>
-                    <div class="dashboard-progress"><i style="width:10%"></i></div>
-                </div>
-            </article>
+            </section>
         </div>
 
-        <article class="dashboard-panel complaint-management">
-            <div class="panel-heading complaints-panel-heading">
-                <div><h3>Citizen complaints</h3><p>Search reports and update their status.</p></div>
-                <div class="complaint-filters">
-                    <label class="visually-hidden" for="complaintSearch">Search complaints</label>
-                    <input id="complaintSearch" type="search" placeholder="Search complaints">
-                    <select id="complaintStatusFilter" aria-label="Filter complaints by status">
-                        <option value="all">All statuses</option>
-                        <option value="Pending">Pending</option>
-                        <option value="Resolved">Resolved</option>
-                    </select>
+        <!-- ADMIN PORTAL DASHBOARD (shown only when authenticated) -->
+        <section class="section" id="admin">
+            <div class="admin-dashboard">
+                <div class="admin-session-toolbar"><span>Administrator session</span><button id="adminLogout" type="button">Sign out</button></div>
+                <div class="dashboard-heading">
+                    <div>
+                        <span class="dashboard-kicker">GRAM PANCHAYAT ADMINISTRATION</span>
+                        <h2>Citizen dashboard</h2>
+                        <p>Village progress &amp; transparency at a glance.</p>
+                    </div>
+                    <span class="dashboard-demo-badge">LOCAL DEMO DATA</span>
                 </div>
+
+                <div class="dashboard-metrics">
+                    <article class="dashboard-metric">
+                        <span class="metric-mark projects-mark" aria-hidden="true">▤</span>
+                        <span class="metric-label">Total projects</span>
+                        <strong id="projectCount">0</strong>
+                        <small>Development works listed</small>
+                    </article>
+                    <article class="dashboard-metric">
+                        <span class="metric-mark completed-mark" aria-hidden="true">✓</span>
+                        <span class="metric-label">Completed</span>
+                        <strong id="projectCompleted">0</strong>
+                        <small>Projects at 100%</small>
+                    </article>
+                    <article class="dashboard-metric">
+                        <span class="metric-mark progress-mark" aria-hidden="true">↗</span>
+                        <span class="metric-label">Average progress</span>
+                        <strong id="averageProgress">0%</strong>
+                        <small>Across listed projects</small>
+                    </article>
+                    <article class="dashboard-metric">
+                        <span class="metric-mark complaints-mark" aria-hidden="true">✉</span>
+                        <span class="metric-label">Citizen complaints</span>
+                        <strong id="complaintCount">0</strong>
+                        <small><span id="pendingCount">0</span> pending · <span id="resolvedCount">0</span> resolved</small>
+                    </article>
+                </div>
+
+                <div class="dashboard-panels">
+                    <article class="dashboard-panel category-panel">
+                        <div class="panel-heading">
+                            <div><h3>Complaint categories</h3><p>Reports grouped by issue type</p></div>
+                            <span class="panel-icon">▥</span>
+                        </div>
+                        <div id="complaintCategoryChart" class="category-chart"></div>
+                        <div class="status-mix-block">
+                            <h4>Complaint status mix</h4>
+                            <div class="status-mix-content">
+                                <div class="status-donut" id="complaintStatusDonut" role="img" aria-label="No complaints recorded">
+                                    <span><b id="statusDonutTotal">0</b><small>reports</small></span>
+                                </div>
+                                <ul class="status-legend" aria-label="Complaint status totals">
+                                    <li><i class="legend-pending"></i><span>Pending</span><b id="legendPending">0</b></li>
+                                    <li><i class="legend-resolved"></i><span>Resolved</span><b id="legendResolved">0</b></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="dashboard-panel works-panel">
+                        <div class="panel-heading">
+                            <div><h3>Development progress</h3><p>Current village projects</p></div>
+                            <a href="#development" data-open-card="villages">View works</a>
+                        </div>
+                        <div class="work-progress-item">
+                            <div><b>CC Road Development</b><span>65%</span></div>
+                            <div class="dashboard-progress"><i style="width:65%"></i></div>
+                        </div>
+                        <div class="work-progress-item">
+                            <div><b>Drinking Water Project</b><span>100%</span></div>
+                            <div class="dashboard-progress"><i style="width:100%"></i></div>
+                        </div>
+                        <div class="work-progress-item">
+                            <div><b>Street Light Installation</b><span>10%</span></div>
+                            <div class="dashboard-progress"><i style="width:10%"></i></div>
+                        </div>
+                    </article>
+                </div>
+
+                <article class="dashboard-panel complaint-management">
+                    <div class="panel-heading complaints-panel-heading">
+                        <div><h3>Citizen complaints</h3><p>Search reports and update their status.</p></div>
+                        <div class="complaint-filters">
+                            <label class="visually-hidden" for="complaintSearch">Search complaints</label>
+                            <input id="complaintSearch" type="search" placeholder="Search complaints">
+                            <select id="complaintStatusFilter" aria-label="Filter complaints by status">
+                                <option value="all">All statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="admin-preview"><div id="complaintList">No complaints registered yet.</div></div>
+                </article>
             </div>
-            <div class="admin-preview"><div id="complaintList">No complaints registered yet.</div></div>
-        </article>
-    </div>
-</section>
+        </section>
+    </main>
 
-<!-- END MAIN CONTENT -->
-</main>
-
-<!-- FOOTER -->
-<footer id="contact">
-    <div class="footer-content">
-        <div>
-            <h2>SMART GRAM PANCHAYAT</h2>
-            <p>Building a better village together.</p>
-        </div>
-
-        <div>
-            <h3>Quick Links</h3>
-            <a href="#about">About Us</a>
-            <a href="#complaints">Report a Problem</a>
-            <a href="#complaints">Complaints</a>
-        </div>
-
-        <div>
-            <h3>Contact Information</h3>
-            <p>Gram Panchayat Office</p>
-            <p>Sankada, Andhra Pradesh</p>
-            <p>Visit the Panchayat office for official assistance.</p>
-            <p class="photo-attribution">Hero photograph: <a href="https://commons.wikimedia.org/wiki/File:Nature_Village,_Ratnagiri,_Maharashtra_(kokan)_7.jpg" target="_blank" rel="noopener noreferrer">Nikhil More / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
-        </div>
-    </div>
-
-    <div class="copyright">
-        © 2026 Smart Gram Panchayat Portal. Demo Template.
-    </div>
-</footer>
+    <!-- FOOTER BAR -->
+    <footer class="portal-footer">
+        <p>SANKADA GRAM PANCHAYAT | CONNECTING OUR COMMUNITY</p>
+    </footer>
+</div>
 
 <script src="script.js"></script>
 </body>
